@@ -1,0 +1,26 @@
+# Security triage for this fork revision.
+# Entries apply only to builds of this revision.
+
+[[cve]]
+id = "CVE-2019-1010022"
+package = "glibc"
+status = "not_affected"
+reason = "Disputed non-security bug (sourceware bug 22850); upstream explicitly treats it as no real threat, no fix exists or is needed."
+
+[[cve]]
+id = "CVE-2019-1010023"
+package = "glibc"
+status = "not_affected"
+reason = "Disputed non-security bug (sourceware bug 22851, ldd running untrusted ELF); upstream explicitly treats it as no real threat, no fix exists or is needed."
+
+[[cve]]
+id = "CVE-2026-0861"
+package = "glibc"
+status = "not_affected"
+reason = "Fix already applied: 2.44-master.patch carries the release/2.44 fixes incl. GLIBC-SA-2026-0001 (advisory removed) and malloc/malloc.c __libc_memalign rejects alignments that overflow when rounded up."
+
+[[cve]]
+id = "CVE-2026-19499"
+package = "glibc"
+status = "not_affected"
+reason = "Fix already applied: 2.44-master.patch contains upstream commit 'stdlib: Fix right-justification in strfmon (bug 34510, CVE-2026-19499)'."
