@@ -1,0 +1,27 @@
+[[cve]]
+id = "CVE-2023-6750"
+package = "Clone"
+status = "not_affected"
+scope = "package"
+reason = "CVEs are for the WordPress plugin 'Clone' (wp-clone-by-wp-academy); nixpkgs Clone is the CPAN Perl module for recursively copying datatypes - different software sharing the name."
+
+[[cve]]
+id = "CVE-2024-10913"
+package = "Clone"
+status = "not_affected"
+scope = "package"
+reason = "CVEs are for the WordPress plugin 'Clone' (wp-clone-by-wp-academy); nixpkgs Clone is the CPAN Perl module for recursively copying datatypes - different software sharing the name."
+
+[[cve]]
+id = "CVE-2024-43297"
+package = "Clone"
+status = "not_affected"
+scope = "package"
+reason = "CVEs are for the WordPress plugin 'Clone' (wp-clone-by-wp-academy); nixpkgs Clone is the CPAN Perl module for recursively copying datatypes - different software sharing the name."
+
+[[cve]]
+id = "CVE-2024-43298"
+package = "Clone"
+status = "not_affected"
+scope = "package"
+reason = "CVEs are for the WordPress plugin 'Clone' (wp-clone-by-wp-academy); nixpkgs Clone is the CPAN Perl module for recursively copying datatypes - different software sharing the name."
