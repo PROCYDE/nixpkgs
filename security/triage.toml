@@ -24,3 +24,10 @@ id = "CVE-2026-19499"
 package = "glibc"
 status = "not_affected"
 reason = "Fix already applied: 2.44-master.patch contains upstream commit 'stdlib: Fix right-justification in strfmon (bug 34510, CVE-2026-19499)'."
+
+[[cve]]
+id = "CVE-2026-84243"
+package = "glibc"
+status = "patched"
+reason = "Added upstream stable-branch fix 438677ef498552b28c2060060c9e3947373f1e2c (intl: restrict path traversal via LANGUAGE, BZ 17142) as CVE-2026-84243.patch; vulnerable code was present in intl/dcigettext.c."
+patch = "https://sourceware.org/git/?p=glibc.git;a=commit;h=438677ef498552b28c2060060c9e3947373f1e2c"
