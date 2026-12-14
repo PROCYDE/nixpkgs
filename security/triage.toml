@@ -1,0 +1,32 @@
+# Security triage for libxml2_13 (libxml2 2.13.9) in this fork revision.
+# Entries apply only to builds of this revision.
+
+[[cve]]
+id = "CVE-2025-49794"
+package = "libxml2"
+status = "not_affected"
+reason = "2.13.9 schematron.c already contains the post-fix code of upstream commit 71e1e8af (xmlSchematronGetNode returns the XPath object; xmlSchematronFormatReport validates obj->type/nodesetval and frees it); the 2.13 maintenance branch backported the fix before the 2.13.9 tag."
+
+[[cve]]
+id = "CVE-2025-49796"
+package = "libxml2"
+status = "not_affected"
+reason = "Same fix as CVE-2025-49794 (upstream commit 71e1e8af): the fixed xmlSchematronFormatReport logic (type switch on node->type, xmlXPathFreeObject(obj)) is already present in the 2.13.9 source."
+
+[[cve]]
+id = "CVE-2025-49795"
+package = "libxml2"
+status = "not_affected"
+reason = "2.13.9 schematron.c xmlSchematronFormatReport already contains the NULL check 'if (eval == NULL) return ret;' from upstream commit 499bcb78 (CVE-2025-49795 fix)."
+
+[[cve]]
+id = "CVE-2025-6021"
+package = "libxml2"
+status = "not_affected"
+reason = "2.13.9 tree.c xmlBuildQName already has the fixed code from upstream commit ad346c9a (size_t lenn/lenp, 'len < 0' rejection, 'lenn >= SIZE_MAX - lenp - 1' overflow check); the 2.13 branch backported it before the 2.13.9 tag."
+
+[[cve]]
+id = "CVE-2025-7425"
+package = "libxml2"
+status = "not_affected"
+reason = "2.13.9 tree.c/valid.c already guard with 'id != NULL' instead of 'atype == XML_ATTRIBUTE_ID' (upstream commit f1e1f13b, tree.c:1937/2785/6991, valid.c:4285); applying the upstream patch reports 'previously applied'."
