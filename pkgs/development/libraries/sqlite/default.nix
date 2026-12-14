@@ -67,6 +67,18 @@ stdenv.mkDerivation (finalAttrs: {
       url = "https://src.fedoraproject.org/rpms/sqlite/raw/faea37529752d0134154f3678443e2822a105834/f/sqlite-3.53.3-fix-fts3corrupt4-test.patch";
       hash = "sha256-cfwBOomIjm8szInOqKZfg2lmRM9K663ujKR3wVmAtrE=";
     })
+
+    # CVE-2026-119586: the CLI's .recover (and .dump) output could smuggle
+    # attacker-controlled dot-commands (e.g. ".shell"/".system") into the
+    # generated script when sqlite_schema.sql contained a valid CREATE
+    # statement followed by extra text, leading to command execution when the
+    # output is piped back into sqlite3.
+    # Backport of upstream fossil d684ccc9ec4e41d8 (github
+    # ccfe1dfde637fcb4da93ad07dbd213f83606bde0) and its follow-up hardening
+    # fossil 8981033053d69c0a (github bf181220a009b89d782cf6bf9a933683255f7ead).
+    # A local file is used because fetchpatch would recurse through python3,
+    # which depends on this package.
+    ./CVE-2026-119586.patch
   ];
 
   # capi3c.test is a copy of capi3.test, but upstream only disabled the

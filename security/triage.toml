@@ -1,0 +1,6 @@
+[[cve]]
+id = "CVE-2026-119586"
+package = "sqlite"
+status = "patched"
+reason = "Backported upstream fossil d684ccc9ec4e41d8 (github ccfe1dfde637) and hardening follow-up 8981033053d6 (github bf181220): .recover/.dump no longer emit trailing text from sqlite_schema.sql, which could smuggle dot-commands into the CLI script; vulnerable code confirmed present in 3.54.0."
+patch = "https://github.com/sqlite/sqlite/commit/ccfe1dfde637fcb4da93ad07dbd213f83606bde0.patch"
