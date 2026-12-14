@@ -1,0 +1,20 @@
+[[cve]]
+id = "CVE-2022-30947"
+package = "git"
+status = "not_affected"
+reason = "CVE is in the Jenkins Git Plugin (Java plugin for Jenkins CI, <= 4.11.1), not the Git VCS; nixpkgs 'git' is kernel.org git 2.56.1 and no Jenkins plugin is packaged here."
+scope = "package"
+
+[[cve]]
+id = "CVE-2022-36882"
+package = "git"
+status = "not_affected"
+reason = "CVE is in the Jenkins Git Plugin (Java plugin for Jenkins CI, <= 4.11.3), not the Git VCS; nixpkgs 'git' is kernel.org git 2.56.1 and no Jenkins plugin is packaged here."
+scope = "package"
+
+[[cve]]
+id = "CVE-2022-36883"
+package = "git"
+status = "not_affected"
+reason = "CVE is in the Jenkins Git Plugin (Java plugin for Jenkins CI, <= 4.11.3), not the Git VCS; nixpkgs 'git' is kernel.org git 2.56.1 and no Jenkins plugin is packaged here."
+scope = "package"
