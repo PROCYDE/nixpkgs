@@ -1,0 +1,5 @@
+[[cve]]
+id = "CVE-2026-10037"
+package = "mailcap"
+status = "not_affected"
+reason = "Vulnerable cautious-launcher is not shipped: nixpkgs builds Red Hat mailcap (InfrastructureServices/mailcap) which only installs mailcap/mime.types/nginx-mime.types + man page, with no .jar handler (all entries use xdg-open); the fix (USN-8518-1, mailcap 3.77ubuntu2) is in Ubuntu's Debian-style mailcap packaging, a different codebase sharing the name."
