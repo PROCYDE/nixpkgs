@@ -1,0 +1,5 @@
+[[cve]]
+id = "CVE-2026-113812"
+package = "Mozilla-CA"
+status = "not_affected"
+reason = "nixpkgs postPatch replaces the bundled cacert.pem with nss-cacert-3.131.1, whose certdata has no emSign ECC Root CA - G3 and none of the 8 compromised eMudhra intermediates; AAA Certificate Services is kept with CKA_TRUST_SERVER_AUTH=MUST_VERIFY_TRUST so buildcatrust omits it from the server-auth bundle"
