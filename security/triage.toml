@@ -11,7 +11,7 @@ reason = "Disputed non-security bug (sourceware bug 22850, TCB stack_guard harde
 id = "CVE-2019-1010023"
 package = "glibc"
 status = "not_affected"
-reason = "Disputed non-security bug (sourceware bug 22851, ldd running untrusted ELF); upstream explicitly treats it as no real threat, no fix exists or is needed."
+reason = "Disputed non-security bug (sourceware bug 22851, ldd running untrusted ELF): bug still open and tagged security- ('not a security issue'); Debian marks it unimportant/unfixed incl. sid glibc 2.43, Ubuntu marks it ignored; no fix commit exists, nothing to patch in 2.44."
 
 [[cve]]
 id = "CVE-2026-0861"
