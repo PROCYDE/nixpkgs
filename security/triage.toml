@@ -17,7 +17,7 @@ reason = "Disputed non-security bug (sourceware bug 22851, ldd running untrusted
 id = "CVE-2026-0861"
 package = "glibc"
 status = "not_affected"
-reason = "Fix already applied: 2.44-master.patch carries the release/2.44 fixes incl. GLIBC-SA-2026-0001 (advisory removed) and malloc/malloc.c __libc_memalign rejects alignments that overflow when rounded up."
+reason = "Fix already in version: upstream fix commit c9188d333717d3ceb7e3020011651f424f749f93 (GLIBC-SA-2026-0001, fixed in 2.43) is present verbatim in the 2.44 tarball - malloc/malloc.c _int_memalign has 'if (bytes > PTRDIFF_MAX || alignment > PTRDIFF_MAX)' with the commit's comment; 2.44-master.patch only drops the advisories/ file."
 
 [[cve]]
 id = "CVE-2026-19499"
