@@ -43,21 +43,36 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-/pCvhEGtn6mwZLjlMHfO+3gqlvimgnawMdxUrxeJ/ws=";
   };
 
-  patches =
-    lib.optionals stdenv.hostPlatform.isFreeBSD [
-      (fetchpatch {
-        name = "fix-missing-ENODATA.patch";
-        url = "https://cgit.freebsd.org/ports/plain/security/krb5-122/files/patch-lib_krad_packet.c?id=0501f716c4aff7880fde56e42d641ef504593b7d";
-        extraPrefix = "";
-        hash = "sha256-l8ev+WrDKbTqwgBRYhfJGELkCCE8mJTqVHFBvvCPvgE=";
-      })
-    ]
-    # Conditional to avoid causing mass rebuilds on Linux. Both glibc and Musl support `secure_getenv`.
-    ++ lib.optionals (!stdenv.hostPlatform.isLinux) [
-      # krb5 1.22.3 uses `secure_getenv` if available and falls back when it’s not. Unfortunately, this fallback is not
-      # linked everywhere it’s needed in the build. See: https://github.com/krb5/krb5/pull/1564.
-      ./rpc-add-libkrb5support-to-shared-library-dependencies.patch
-    ];
+  # Security fixes for 1.22.3, all fixed upstream in 1.22.4.  Added as local
+  # files rather than fetchpatch because krb5 is in curl's dependency closure
+  # (fetchpatch would cause infinite recursion).
+  patches = [
+    # CVE-2026-144713: fix truncation issue in auth_to_local rule logic
+    # (upstream commit 944dcae733df88f6941ca9f24085b9bd51c15a18)
+    ./CVE-2026-144713.patch
+    # CVE-2026-144714: limit quadratic scaling when walking realm tree
+    # (upstream commit eddd55a5a49a4c543e584770695a847b16333e4e)
+    ./CVE-2026-144714.patch
+    # CVE-2026-137717: prevent KDC recursion crash in padata processing.
+    # Backport of upstream commit cfe13f2edd6af0e88b6f300d3cd87e4f73bc1962
+    # without the test additions (src/tests/Makefile.in differs in 1.22.3
+    # and the build runs with doCheck = false).
+    ./CVE-2026-137717.patch
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
+    (fetchpatch {
+      name = "fix-missing-ENODATA.patch";
+      url = "https://cgit.freebsd.org/ports/plain/security/krb5-122/files/patch-lib_krad_packet.c?id=0501f716c4aff7880fde56e42d641ef504593b7d";
+      extraPrefix = "";
+      hash = "sha256-l8ev+WrDKbTqwgBRYhfJGELkCCE8mJTqVHFBvvCPvgE=";
+    })
+  ]
+  # Conditional to avoid causing mass rebuilds on Linux. Both glibc and Musl support `secure_getenv`.
+  ++ lib.optionals (!stdenv.hostPlatform.isLinux) [
+    # krb5 1.22.3 uses `secure_getenv` if available and falls back when it’s not. Unfortunately, this fallback is not
+    # linked everywhere it’s needed in the build. See: https://github.com/krb5/krb5/pull/1564.
+    ./rpc-add-libkrb5support-to-shared-library-dependencies.patch
+  ];
 
   outputs = [
     "out"

@@ -1,0 +1,20 @@
+[[cve]]
+id = "CVE-2026-137717"
+package = "krb5"
+status = "patched"
+reason = "Backported upstream commit cfe13f2edd6af0e88b6f300d3cd87e4f73bc1962 (reject >64 padata elements in check_padata) to 1.22.3; test hunks omitted (Makefile.in differs, doCheck = false)."
+patch = "https://github.com/krb5/krb5/commit/cfe13f2edd6af0e88b6f300d3cd87e4f73bc1962.patch"
+
+[[cve]]
+id = "CVE-2026-144713"
+package = "krb5"
+status = "patched"
+reason = "Applied upstream commit 944dcae733df88f6941ca9f24085b9bd51c15a18 (fail out on zero bytes in auth_to_local rule logic) verbatim to 1.22.3."
+patch = "https://github.com/krb5/krb5/commit/944dcae733df88f6941ca9f24085b9bd51c15a18.patch"
+
+[[cve]]
+id = "CVE-2026-144714"
+package = "krb5"
+status = "patched"
+reason = "Applied upstream commit eddd55a5a49a4c543e584770695a847b16333e4e (limit realm length and component count in rtree_hier_tree/rtree_hier_tweens) verbatim to 1.22.3."
+patch = "https://github.com/krb5/krb5/commit/eddd55a5a49a4c543e584770695a847b16333e4e.patch"
