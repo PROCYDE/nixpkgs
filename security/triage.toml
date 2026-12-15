@@ -5,7 +5,7 @@
 id = "CVE-2019-1010022"
 package = "glibc"
 status = "not_affected"
-reason = "Disputed non-security bug (sourceware bug 22850); upstream explicitly treats it as no real threat, no fix exists or is needed."
+reason = "Disputed non-security bug (sourceware bug 22850, TCB stack_guard hardening request): upstream flags it security- and states it is not a security issue; Debian marks it unimportant/unfixed, Ubuntu marks it ignored; no fix commit exists."
 
 [[cve]]
 id = "CVE-2019-1010023"
