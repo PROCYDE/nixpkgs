@@ -1,0 +1,13 @@
+[[cve]]
+id = "CVE-2026-124547"
+package = "TimeDate"
+status = "patched"
+reason = "Backported upstream commit 89aa50a5 (GHSA-g2g8-x385-9cv3, fixed in 2.37) to 2.33: linear-time comment stripping and 1024-char input guard in Date::Parse"
+patch = "https://github.com/cpan-authors/TimeDate/commit/89aa50a5a2e3d673a1e1c9db8556d052a7f1e359.patch"
+
+[[cve]]
+id = "CVE-2026-124548"
+package = "TimeDate"
+status = "patched"
+reason = "Backported upstream commit 41ff8dac (GHSA-7m4f-44h5-c839, fixed in 2.37) to 2.33: day/month regexes made linear on long whitespace/name runs in Date::Parse"
+patch = "https://github.com/cpan-authors/TimeDate/commit/41ff8dacdb701be89843aa30ef5770a50c7d1d77.patch"

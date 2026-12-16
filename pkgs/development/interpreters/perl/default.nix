@@ -18,14 +18,15 @@ let
     let
       perlPackages =
         callPackage
-          # Function that when called
-          # - imports perl-packages.nix
-          # - adds spliced package sets to the package set
+        # Function that when called
+        # - imports perl-packages.nix
+        # - adds spliced package sets to the package set
           (
             {
               stdenv,
               pkgs,
               perl,
+              lib,
               callPackage,
               makeScopeWithSplicing',
             }:
@@ -33,6 +34,18 @@ let
               perlPackagesFun = callPackage ../../../top-level/perl-packages.nix {
                 inherit stdenv pkgs;
                 perl = self;
+              };
+
+              # Security overrides for CPAN distributions whose fixed release
+              # is not part of this release series.  Applied with lib.extends
+              # so that every consumer inside the package set (e.g. HTTP-Date's
+              # propagatedBuildInputs) picks up the patched module.
+              perlSecurityOverrides = final: prev: {
+                TimeDate = prev.TimeDate.overrideAttrs (oldAttrs: {
+                  patches =
+                    (oldAttrs.patches or [ ])
+                    ++ (import ../../../development/perl-modules/TimeDate-security-patches.nix);
+                });
               };
 
               otherSplices = {
@@ -45,7 +58,7 @@ let
             in
             makeScopeWithSplicing' {
               inherit otherSplices;
-              f = perlPackagesFun;
+              f = lib.extends perlSecurityOverrides perlPackagesFun;
             }
           )
           {
