@@ -89,6 +89,13 @@ stdenv.mkDerivation (finalAttrs: {
       url = "https://build.opensuse.org/public/source/openSUSE:Factory/sqlite3/sqlite-3.54.1-CVE-2026-119586-dump-recover-hardening.patch?rev=180";
       hash = "sha256-mzTIhEfZY0U1UPcw+1We4mfxBhwOUoMEd33tr9Q5ZLE=";
     })
+
+    # CVE-2026-154739, backported from upstream
+    # https://sqlite.org/src/info/bbbd431a20
+    ./CVE-2026-154739.patch
+    # CVE-2026-154740, backported from upstream
+    # https://sqlite.org/src/info/89c3edfb3a
+    ./CVE-2026-154740.patch
   ];
 
   # capi3c.test is a copy of capi3.test, but upstream only disabled the
